@@ -1,0 +1,375 @@
+/* ===== CSS Variables ===== */
+:root {
+  --bg: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --primary: #111827;
+  --accent: #f59e0b;
+  --link: #1d4ed8;
+
+  --container: 1120px;
+  --radius: 12px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+/* ===== Layout ===== */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== Header ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+  z-index: 50;
+}
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+.logo__text { font-weight: 700; color: var(--primary); }
+
+.nav__list {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.nav__link {
+  text-decoration: none;
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.nav__link:hover { background: #f8fafc; }
+.nav__link.is-active { color: var(--link); font-weight: 600; }
+
+/* ===== Hero ===== */
+.hero { padding: 48px 0; }
+.hero__grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 32px;
+  align-items: start;
+} 
+.hero__img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  object-fit: cover;
+}
+.hero__title {
+  margin: 0 0 16px;
+  font-size: 40px;
+  line-height: 1.1;
+}
+.feature__text { margin: 0; color: var(--muted); }
+
+@media (min-width: 1280px) {
+  .hero__grid {
+    grid-template-columns: 560px 1fr; /* увеличиваем ширину блока с фото */
+  }
+
+  .hero__img {
+    max-height: 720px; /* ограничиваем высоту, чтобы не растягивалось слишком сильно */
+    object-fit: cover;
+  }
+}
+
+/* ===== Section Header ===== */
+.section-header__title {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+/* ===== Consulting ===== */
+.consulting__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.tile {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  background: #fff;
+}
+.tile__title { margin: 0 0 6px; font-size: 18px; }
+.tile__text { margin: 0; color: var(--muted); }
+
+/* ===== Contacts ===== */
+.contacts { padding: 32px 0; }
+.contacts__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+}
+.form__row { margin-bottom: 12px; }
+input, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--link);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+}
+
+/* ===== Buttons ===== */
+.button {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid var(--primary);
+}
+.button:hover { background: #000; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .consulting__grid { grid-template-columns: repeat(2, 1fr); }
+  .contacts__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .nav__list { gap: 12px; flex-wrap: wrap; }
+  .hero__title { font-size: 34px; }
+}
+
+
+/* ===== Achievements ===== */
+.achievements {
+  min-height: 80vh; /* или 100vh, если нужна полноэкранная секция */
+  background: #f8fafc; /* контрастный фон относительно hero */
+  padding: 48px 0;
+  font-family: Inter, sans-serif;
+}
+
+.achievements__container {
+  max-width: 1280px; /* базовая ширина секции */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.achievements__grid {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.achievement-card {
+  flex: 1 1 calc(33.333% - 24px); /* 3 карточки в ряд */
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.achievement-card__media img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.achievement-card__content {
+  padding: 16px;
+}
+
+.achievement-card__title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.achievement-card__text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .achievement-card {
+    flex: 1 1 calc(50% - 24px); /* 2 карточки в ряд */
+  }
+}
+@media (max-width: 640px) {
+  .achievements__grid {
+    flex-direction: column;
+  }
+  .achievement-card {
+    flex: 1 1 100%;
+  }
+}
+
+/* ===== External Links ===== */
+.external-links {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 10px;
+  gap: 16px;
+}
+
+.external-link {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.external-link:hover {
+  background: #d97706; /* более тёмный оттенок amber */
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.external-link:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.skills {
+  min-height: 80vh;
+  background: #eef2f7; /* контрастный фон */
+  padding: 48px 0;
+  font-family: Inter, sans-serif;
+}
+
+.skills__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.skill-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.skill-card__media img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  padding: 16px;
+}
+
+.skill-card__content {
+  padding: 16px;
+}
+
+.skill-card__title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.skill-card__text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Секция "Хобби" — адаптация карточек под вертикальные фото */
+.hobby-card {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  align-items: center;
+}
+
+.hobby-card__media img {
+  width: 320px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.hobby-card__content {
+  padding: 16px 24px;
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .hobby-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hobby-card__media img {
+    width: 100%;
+    height: auto;
+  }
+
+  .hobby-card__content {
+    padding: 16px;
+  }
+}
+
